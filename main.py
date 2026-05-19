@@ -90,7 +90,7 @@ def transformer_forward(input_ids):
     attention_weights = F.softmax(scaled_scores, dim=-1)   # rows sum to 1
 
     # 6. Weighted sum of values
-    attention_output = torch.matmul(attention_weights, V)  # (seq_len, d_model)
+    attention_output = torch.matmul(attention_weights, V)  
 
     # 7. FFN: Linear → ReLU → Linear
     hidden    = linear_1(attention_output)  # (seq_len, d_ff)
@@ -249,9 +249,6 @@ plot_attention(["C", "D", "E"])
 print("Attention map for E → G → A  (predicts C)")
 plot_attention(["E", "G", "A"])
 
-
-# Key insight: adding a note means re-creating ALL layers from scratch
-# because vocab_size changes from 5 to 6.
 
 all_notes_b = ["C", "D", "E", "G", "A", "B"]
 NOTE_FREQ_b  = {**NOTE_FREQ, "B": 493.88}
